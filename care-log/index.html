@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>우리 아이 미용일지</title>
+<meta name="description" content="우리 아이의 미용 전·당일·귀가 후 컨디션을 기록하고 다음 미용 주기를 자동으로 알려 주는 무료 웹 기록장.">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1614" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쑝이네 보호자 기록장">
+<meta property="og:title" content="우리 아이 미용일지 · 쑝이네 보호자 기록장">
+<meta property="og:description" content="미용 전·당일·귀가 후 컨디션을 남기면 다음 미용 주기와 알람 날짜를 자동으로 계산해 드려요. 회원가입 없이 바로 쓰는 무료 웹 기록장.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'16'%20fill%3D'%23FBF7F0'/%3E%3Cg%20fill%3D'%23B86B4B'%3E%3Cellipse%20cx%3D'32'%20cy%3D'42'%20rx%3D'13'%20ry%3D'11'/%3E%3Cellipse%20cx%3D'15'%20cy%3D'30'%20rx%3D'5.5'%20ry%3D'7'%20transform%3D'rotate%28-20%2015%2030%29'/%3E%3Cellipse%20cx%3D'25'%20cy%3D'19'%20rx%3D'5.5'%20ry%3D'7.5'%20transform%3D'rotate%28-8%2025%2019%29'/%3E%3Cellipse%20cx%3D'39'%20cy%3D'19'%20rx%3D'5.5'%20ry%3D'7.5'%20transform%3D'rotate%288%2039%2019%29'/%3E%3Cellipse%20cx%3D'49'%20cy%3D'30'%20rx%3D'5.5'%20ry%3D'7'%20transform%3D'rotate%2820%2049%2030%29'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+/*
+Three things this page could be off the phone:
+1. A cozy pet health passport / grooming care notebook in warm cream and sage-teal ink.
+2. A veterinary clinic clipboard with stark white grid forms.
+3. A colorful puppy sticker chart on bright yellow paper.
+
+Chosen: #1 — Warm pet grooming care passport.
+Soft ivory-butter paper (#FBF7F0), warm terracotta accent (#B86B4B) for grooming dates,
+calm sage (#4F745F) for comfortable mood states, rounded friendly Jua titles + Pretendard body.
+Works cleanly in light and dark mode on phones and wide screens.
+*/
+
+:root {
+  --bg: #FBF7F0;
+  --surface: #FFFFFF;
+  --soft: #F2ECE1;
+  --ink: #2C241F;
+  --ink-2: #68584E;
+  --ink-3: #928075;
+  --line: #E6DDD0;
+  --accent: #B86B4B;
+  --accent-soft: #F7E8E1;
+  --sage: #4B725B;
+  --sage-soft: #E5F0E9;
+  --warn: #B26A27;
+  --warn-soft: #FBF0DF;
+  --bad: #A94A4A;
+  --bad-soft: #F8E5E5;
+  --shadow: 0 2px 10px rgba(44, 36, 31, 0.06);
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1A1614;
+    --surface: #25201D;
+    --soft: #312A26;
+    --ink: #F4EDE4;
+    --ink-2: #C7B9AE;
+    --ink-3: #9C8E83;
+    --line: #3C342E;
+    --accent: #E29B7B;
+    --accent-soft: #3A2922;
+    --sage: #8CC2A0;
+    --sage-soft: #213127;
+    --warn: #E6B173;
+    --warn-soft: #362C20;
+    --bad: #E39292;
+    --bad-soft: #382424;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+}
+
+/* Header */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.hero-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.avatar-btn {
+  position: relative;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--soft);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(44, 36, 31, 0.66);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ghost-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-title {
+  margin: 0;
+  font-family: Jua, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.pet-sub {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+
+.next-banner {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.next-banner.ok { background: var(--sage-soft); }
+.next-banner.soon { background: var(--warn-soft); }
+
+.next-main { min-width: 0; flex: 1; }
+
+.next-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.next-date {
+  margin-top: 2px;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.dday-pill {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+}
+
+.ics-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+/* Tabs */
+.tabs-shell { margin-top: 14px; min-width: 0; }
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Panels */
+.panel { display: none; margin-top: 12px; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  word-break: keep-all;
+}
+
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+}
+
+textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seg {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seg.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.seg.mood-good.active { background: var(--sage); border-color: var(--sage); color: #fff; }
+.seg.mood-mid.active { background: var(--warn); border-color: var(--warn); color: #fff; }
+.seg.mood-bad.active { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+.save-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.save-btn:active { transform: scale(0.99); }
+
+.toast {
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sage);
+  min-height: 20px;
+}
+
+/* History & Compare */
+.log-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.log-date {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--soft);
+  color: var(--ink-2);
+}
+
+.tag.good { background: var(--sage-soft); color: var(--sage); }
+.tag.mid { background: var(--warn-soft); color: var(--warn); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+
+.stage-box {
+  background: var(--bg);
+  border-radius: 11px;
+  padding: 9px 11px;
+  margin-top: 6px;
+  font-size: 13.5px;
+  word-break: keep-all;
+}
+
+.stage-box strong { color: var(--accent); margin-right: 4px; }
+
+.log-photo {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.cut-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.photo-preview-wrap {
+  margin-top: 8px;
+  display: none;
+}
+
+.photo-preview-wrap.show {
+  display: block;
+}
+
+.photo-preview-img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.inline-two {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 8px;
+}
+
+.del-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin: 4px 0 0;
+  word-break: keep-all;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--ink-2);
+  font-size: 14px;
+  word-break: keep-all;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .compare-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.footer-credit {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ── Standalone web tip banner ── */
+.web-tip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 7px 8px 7px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.45;
+  word-break: keep-all;
+  box-shadow: var(--shadow);
+}
+.web-tip[hidden] { display: none; }
+.web-tip[data-inapp="true"] { border-color: var(--accent); }
+.web-tip-text { flex: 1 1 auto; min-width: 0; }
+.web-tip-text[aria-hidden] { flex: 0 0 auto; }
+.web-tip-close {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="web-tip" id="webTip" role="note" hidden>
+    <span class="web-tip-text" aria-hidden="true">💡</span>
+    <span class="web-tip-text">기록이 날아가지 않게 우측 메뉴 → '다른 브라우저로 열기'(사파리/크롬) 추천!</span>
+    <button type="button" class="web-tip-close" id="webTipClose" aria-label="안내 닫기">✕</button>
+  </div>
+
+  <header class="hero">
+    <div class="hero-top">
+      <button type="button" class="avatar-btn" id="heroAvatarBtn" aria-label="우리 아이 사진 바꾸기">
+        <img id="heroAvatarImg" src="default-dog.jpg" alt="우리 아이 사진">
+        <span class="avatar-badge">사진</span>
+      </button>
+      <div class="hero-text">
+        <h1 class="app-title" id="heroName">우리 아이 미용일지</h1>
+        <p class="pet-sub" id="heroSub">아이 정보 · 다니는 미용실 탭에서 먼저 등록해 주세요</p>
+      </div>
+    </div>
+    <input type="file" id="petPhotoInput" accept="image/*" style="display:none;">
+
+    <div class="next-banner" id="nextBanner">
+      <div class="next-main">
+        <div class="next-label" id="nextLabel">다음 미용 주기 알림</div>
+        <div class="next-date" id="nextDate">첫 미용 기록을 남기면 자동 계산돼요</div>
+      </div>
+      <span class="dday-pill" id="ddayPill">기록 전</span>
+      <a class="ics-btn" id="icsDownload" href="#" download="grooming-alarm.ics" style="display:none;">📅 휴대폰 캘린더 알람 저장</a>
+    </div>
+  </header>
+
+  <div class="tabs-shell">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="write">오늘 기록</button>
+      <button class="tab" data-tab="history">지난 기록</button>
+      <button class="tab" data-tab="compare">컨디션 비교</button>
+      <button class="tab" data-tab="profile">아이 · 미용실</button>
+    </nav>
+  </div>
+
+  <!-- TAB 1: WRITE LOG -->
+  <section class="panel active" id="tab-write">
+    <div class="card">
+      <h2 class="card-title">미용 기본 정보</h2>
+      <div class="field">
+        <label class="label" for="logDate">미용 날짜</label>
+        <input type="date" id="logDate">
+      </div>
+      <div class="field">
+        <span class="label">미용 종류 (다음 주기 자동 전환!)</span>
+        <div class="seg-row" id="typeRow">
+          <button type="button" class="seg active" data-val="전체 미용">전체 미용</button>
+          <button type="button" class="seg" data-val="위생 미용">위생 미용</button>
+          <button type="button" class="seg" data-val="목욕 · 케어">목욕 · 케어</button>
+        </div>
+        <p class="hint" id="autoNextHint">오늘 전체 미용 → 4주 뒤 ‘위생 미용’ 시기로 자동 추천돼요.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="logSalon">다녀온 미용실</label>
+        <input type="text" id="logSalon" placeholder="아이 · 미용실 탭에 저장한 곳이 자동 입력돼요">
+      </div>
+      <div class="inline-two">
+        <div class="field" style="margin-bottom:0;">
+          <label class="label" for="logStyle">미용 스타일</label>
+          <input type="text" id="logStyle" placeholder="예: 곰돌이컷 6mm, 귀 짧게">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="label" for="logWeight">몸무게 (kg)</label>
+          <input type="text" id="logWeight" inputmode="decimal" placeholder="예: 3.2">
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <span class="label">미용 후 사진 (잊지 않게 남겨 두기!)</span>
+        <div class="photo-row">
+          <button type="button" class="ghost-btn" id="pickLogPhotoBtn">📷 미용 사진 올리기</button>
+          <button type="button" class="ghost-btn" id="clearLogPhotoBtn" style="display:none;">사진 지우기</button>
+        </div>
+        <input type="file" id="logPhotoInput" accept="image/*" style="display:none;">
+        <div class="photo-preview-wrap" id="logPhotoPreviewWrap">
+          <img id="logPhotoPreviewImg" class="photo-preview-img" alt="미용 후 사진 미리보기">
+        </div>
+        <p class="hint">다음 미용 때 미용사님께 스타일 그대로 보여 주기 좋아요.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">① 미용 전 컨디션 · 생활패턴</h2>
+      <div class="field">
+        <span class="label">전날~당일 평소 컨디션</span>
+        <div class="seg-row" id="preMoodRow">
+          <button type="button" class="seg mood-good active" data-val="편안">편안</button>
+          <button type="button" class="seg mood-mid" data-val="보통">보통</button>
+          <button type="button" class="seg mood-bad" data-val="예민·피곤">예민·피곤</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="preMemo">식사 · 수면 · 산책 · 특이사항</label>
+        <textarea id="preMemo" placeholder="예: 전날 잠 잘 잤음, 아침 밥 반만 먹음, 산책 20분 했음, 귓병 약 복용 중"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">② 미용 당일 반응</h2>
+      <div class="field">
+        <span class="label">이동 · 입실 · 미용 중 반응</span>
+        <div class="seg-row" id="dayMoodRow">
+          <button type="button" class="seg mood-good active" data-val="편안">편안</button>
+          <button type="button" class="seg mood-mid" data-val="조금 긴장">조금 긴장</button>
+          <button type="button" class="seg mood-bad" data-val="많이 힘들어함">많이 힘들어함</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="dayMemo">당일 메모 (예약 시간 · 미용실 피드백 등)</label>
+        <textarea id="dayMemo" placeholder="예: 차 타고 15분 이동, 입실 때 간식 잘 먹음, 발톱 깎을 때 살짝 긴장"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">③ 미용 후 집에 와서</h2>
+      <div class="field">
+        <span class="label">귀가 후 컨디션</span>
+        <div class="seg-row" id="postMoodRow">
+          <button type="button" class="seg mood-good active" data-val="편안">편안</button>
+          <button type="button" class="seg mood-mid" data-val="피곤·잠 많음">피곤·잠 많음</button>
+          <button type="button" class="seg mood-bad" data-val="예민·불안">예민·불안</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="postMemo">식욕 · 잠 · 배변 · 행동 변화</label>
+        <textarea id="postMemo" placeholder="예: 집에 와서 밥 잘 먹고 2시간 푹 잤음, 항문 긁음 없음"></textarea>
+      </div>
+      <button type="button" class="save-btn" id="saveLogBtn">오늘 기록 저장하기</button>
+      <div class="toast" id="saveToast"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HISTORY -->
+  <section class="panel" id="tab-history">
+    <div id="historyRoot"></div>
+  </section>
+
+  <!-- TAB 3: COMPARE -->
+  <section class="panel" id="tab-compare">
+    <div class="card">
+      <h2 class="card-title">최근 미용 vs 지난 미용 비교</h2>
+      <p class="hint">갑자기 예민해진 날, 평소 미용 때랑 생활패턴·컨디션이 뭐가 달랐는지 바로 비교해 볼 수 있어요.</p>
+    </div>
+    <div id="compareRoot"></div>
+  </section>
+
+  <!-- TAB 4: PROFILE -->
+  <section class="panel" id="tab-profile">
+    <div class="card">
+      <h2 class="card-title">우리 아이 정보</h2>
+      <div class="field">
+        <span class="label">우리 아이 사진 (누구나 본인 강아지 사진으로 바꿀 수 있어요)</span>
+        <div class="photo-row">
+          <button type="button" class="avatar-btn" id="profileAvatarBtn" aria-label="사진 선택">
+            <img id="profileAvatarImg" src="default-dog.jpg" alt="우리 아이 사진">
+            <span class="avatar-badge">변경</span>
+          </button>
+          <button type="button" class="ghost-btn" id="pickPhotoBtn">사진 올리기</button>
+          <button type="button" class="ghost-btn" id="resetPhotoBtn">기본 그림</button>
+        </div>
+        <p class="hint">사진은 휴대폰에서 작게 줄여 이 미용일지에만 안전하게 저장돼요.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="pName">아이 이름</label>
+        <input type="text" id="pName" placeholder="예: 말순이">
+      </div>
+      <div class="field">
+        <label class="label" for="pBreed">견종 · 나이 · 몸무게</label>
+        <input type="text" id="pBreed" placeholder="예: 말티즈 · 3살 · 3.2kg">
+      </div>
+      <div class="field">
+        <label class="label" for="pNote">예민한 부위 · 알러지 · 참고 사항</label>
+        <textarea id="pNote" placeholder="예: 발톱·드라이 소리 민감, 닭고기 알러지, 슬개골 조심"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">다니는 미용실 & 미용 주기</h2>
+      <div class="field">
+        <label class="label" for="pSalon">다니는 미용실 이름</label>
+        <input type="text" id="pSalon" placeholder="예: 쑝이네미용실 (직접 입력)">
+      </div>
+      <div class="field">
+        <label class="label" for="pCycle">추천 미용 주기 (주 단위)</label>
+        <select id="pCycle">
+          <option value="2">2주마다</option>
+          <option value="3">3주마다</option>
+          <option value="4" selected>4주마다 (약 한 달)</option>
+          <option value="5">5주마다</option>
+          <option value="6">6주마다</option>
+          <option value="8">8주마다</option>
+        </select>
+        <p class="hint">전체 미용 다음엔 ‘위생 미용’, 위생 미용 다음엔 ‘전체 미용’으로 자동 추천해 드려요.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="pAlarmDays">캘린더 알람 시점</label>
+        <select id="pAlarmDays">
+          <option value="1">1일 전 오전 10시</option>
+          <option value="3" selected>3일 전 오전 10시</option>
+          <option value="5">5일 전 오전 10시</option>
+          <option value="7">7일 전 오전 10시</option>
+        </select>
+      </div>
+      <button type="button" class="save-btn" id="saveProfileBtn">아이 · 미용실 정보 저장</button>
+      <div class="toast" id="profileToast"></div>
+    </div>
+
+    <p class="footer-credit">기획: 오혜림 (쑝이네미용실) · 아이의 감정을 기록하는 미용 생활</p>
+  </section>
+</div>
+
+<script>
+// Key-by-key storage helpers
+function readStr(k, def) {
+  const v = localStorage.getItem(k);
+  return v === null ? def : v;
+}
+
+function getProfile() {
+  return {
+    name: readStr('gcl_name', ''),
+    breed: readStr('gcl_breed', ''),
+    note: readStr('gcl_note', ''),
+    salon: readStr('gcl_salon', ''),
+    cycleWeeks: parseInt(readStr('gcl_cycle', '4'), 10) || 4,
+    alarmDays: parseInt(readStr('gcl_alarm_days', '3'), 10) || 3
+  };
+}
+
+function getLogIds() {
+  try {
+    const raw = localStorage.getItem('gcl_log_ids');
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function getLogs() {
+  const ids = getLogIds();
+  const out = [];
+  ids.forEach(id => {
+    try {
+      const raw = localStorage.getItem('gcl_log_' + id);
+      if (raw) out.push(JSON.parse(raw));
+    } catch (e) {}
+  });
+  out.sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
+  return out;
+}
+
+function addDays(isoDate, days) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(y, m - 1, d + days);
+  const yy = dt.getFullYear();
+  const mm = String(dt.getMonth() + 1).padStart(2, '0');
+  const dd = String(dt.getDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
+}
+
+function fmtKorDate(isoDate) {
+  if (!isoDate) return '';
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  const w = ['일','월','화','수','목','금','토'][dt.getDay()];
+  return `${m}월 ${d}일(${w})`;
+}
+
+function todayIso() {
+  const dt = new Date();
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+
+function diffDaysFromToday(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const target = new Date(y, m - 1, d);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((target - today) / 86400000);
+}
+
+function nextTypeOf(type) {
+  if (type === '전체 미용') return '위생 미용';
+  if (type === '위생 미용') return '전체 미용';
+  return '위생 미용';
+}
+
+function moodTagClass(val) {
+  if (!val) return '';
+  if (val.includes('편안')) return 'good';
+  if (val.includes('보통') || val.includes('조금') || val.includes('피곤·잠')) return 'mid';
+  return 'bad';
+}
+
+function buildIcsUrl(petName, salonName, nextType, nextIso, alarmDays) {
+  const [y, m, d] = nextIso.split('-');
+  const dtStart = `${y}${m}${d}`;
+  const endIso = addDays(nextIso, 1).replace(/-/g, '');
+  const title = `[미용일지] ${petName || '우리 아이'} ${nextType} 시기`;
+  const loc = salonName ? `장소: ${salonName}` : '';
+  const desc = `미용 1~2일 전 아이 컨디션과 생활패턴을 미리 체크해 보세요.${loc ? '\\n' + loc : ''}`;
+  const alarmTrigger = `-P${alarmDays}DT14H0M0S`;
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Ssyong//GroomingCareLog//KO',
+    'BEGIN:VEVENT',
+    `UID:gcl-${dtStart}-${Date.now()}@ssyong`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,
+    `DTSTART;VALUE=DATE:${dtStart}`,
+    `DTEND;VALUE=DATE:${endIso}`,
+    `SUMMARY:${title}`,
+    `DESCRIPTION:${desc}`,
+    salonName ? `LOCATION:${salonName}` : '',
+    'BEGIN:VALARM',
+    `TRIGGER:${alarmTrigger}`,
+    'ACTION:DISPLAY',
+    `DESCRIPTION:${title}`,
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].filter(Boolean).join('\r\n');
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+}
+
+// State for segmented controls
+let selType = '전체 미용';
+let selPre = '편안';
+let selDay = '편안';
+let selPost = '편안';
+let pendingLogPhoto = '';
+
+function bindSeg(rowId, onPick) {
+  const row = document.getElementById(rowId);
+  row.querySelectorAll('.seg').forEach(btn => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.seg').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      onPick(btn.dataset.val);
+    });
+  });
+}
+
+function updateAutoHint() {
+  const p = getProfile();
+  const d = document.getElementById('logDate').value || todayIso();
+  const nType = nextTypeOf(selType);
+  const nDate = addDays(d, p.cycleWeeks * 7);
+  document.getElementById('autoNextHint').textContent =
+    `오늘 ‘${selType}’ → ${p.cycleWeeks}주 뒤(${fmtKorDate(nDate)}) ‘${nType}’ 시기로 자동 추천돼요.`;
+}
+
+function renderPhoto() {
+  const saved = localStorage.getItem('gcl_photo');
+  const src = saved || 'default-dog.jpg';
+  const heroImg = document.getElementById('heroAvatarImg');
+  const profImg = document.getElementById('profileAvatarImg');
+  if (heroImg) heroImg.src = src;
+  if (profImg) profImg.src = src;
+}
+
+function renderHeader() {
+  renderPhoto();
+  const p = getProfile();
+  const logs = getLogs();
+  document.getElementById('heroName').textContent = p.name ? `${p.name} 미용일지` : '우리 아이 미용일지';
+  const subParts = [];
+  if (p.breed) subParts.push(p.breed);
+  if (p.salon) subParts.push(`미용실: ${p.salon}`);
+  subParts.push(`${p.cycleWeeks}주 주기`);
+  document.getElementById('heroSub').textContent = subParts.join(' · ');
+
+  const banner = document.getElementById('nextBanner');
+  const label = document.getElementById('nextLabel');
+  const dateEl = document.getElementById('nextDate');
+  const pill = document.getElementById('ddayPill');
+  const ics = document.getElementById('icsDownload');
+
+  banner.classList.remove('ok', 'soon');
+
+  if (!logs.length) {
+    label.textContent = '다음 미용 주기 알림';
+    dateEl.textContent = '첫 미용 기록을 남기면 자동 계산돼요';
+    pill.textContent = '기록 전';
+    ics.style.display = 'none';
+    return;
+  }
+
+  const latest = logs[0];
+  const nType = nextTypeOf(latest.type);
+  const nDate = addDays(latest.date, p.cycleWeeks * 7);
+  const dday = diffDaysFromToday(nDate);
+
+  label.textContent = `지난 미용: ${fmtKorDate(latest.date)} ${latest.type}`;
+  dateEl.textContent = `${fmtKorDate(nDate)} · ${nType} 할 때예요!`;
+
+  if (dday > 5) {
+    banner.classList.add('ok');
+    pill.textContent = `D-${dday}`;
+  } else if (dday >= 0) {
+    banner.classList.add('soon');
+    pill.textContent = dday === 0 ? '오늘!' : `D-${dday}`;
+  } else {
+    banner.classList.add('soon');
+    pill.textContent = `D+${Math.abs(dday)}`;
+  }
+
+  ics.href = buildIcsUrl(p.name, latest.salon || p.salon, nType, nDate, p.alarmDays);
+  ics.style.display = 'inline-flex';
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function getLogPhoto(id) {
+  return localStorage.getItem('gcl_lphoto_' + id) || '';
+}
+
+function renderHistory() {
+  const root = document.getElementById('historyRoot');
+  const logs = getLogs();
+  if (!logs.length) {
+    root.innerHTML = `<div class="card empty-box">아직 저장된 미용 기록이 없어요.<br>‘오늘 기록’ 탭에서 첫 미용을 남겨 보세요!</div>`;
+    return;
+  }
+  root.innerHTML = '';
+  logs.forEach(log => {
+    const lPhoto = getLogPhoto(log.id);
+    const metaTags = [];
+    if (log.style) metaTags.push(`<span class="tag">✂️ ${escapeHtml(log.style)}</span>`);
+    if (log.weight) metaTags.push(`<span class="tag">⚖️ ${escapeHtml(log.weight)}kg</span>`);
+    const card = document.createElement('div');
+    card.className = 'log-card';
+    card.innerHTML = `
+      <div class="log-head">
+        <div>
+          <span class="log-date">${fmtKorDate(log.date)}</span>
+          <span class="tag">${escapeHtml(log.type)}</span>
+          ${log.salon ? `<span class="tag">${escapeHtml(log.salon)}</span>` : ''}
+        </div>
+        <button type="button" class="del-btn" data-del="${log.id}">삭제</button>
+      </div>
+      ${lPhoto ? `<img class="log-photo" src="${lPhoto}" alt="${escapeHtml(log.date)} 미용 후 사진">` : ''}
+      ${metaTags.length ? `<div class="cut-meta">${metaTags.join('')}</div>` : ''}
+      <div class="stage-box"><strong>미용 전</strong><span class="tag ${moodTagClass(log.preMood)}">${escapeHtml(log.preMood)}</span> ${escapeHtml(log.preMemo || '메모 없음')}</div>
+      <div class="stage-box"><strong>당일</strong><span class="tag ${moodTagClass(log.dayMood)}">${escapeHtml(log.dayMood)}</span> ${escapeHtml(log.dayMemo || '메모 없음')}</div>
+      <div class="stage-box"><strong>귀가 후</strong><span class="tag ${moodTagClass(log.postMood)}">${escapeHtml(log.postMood)}</span> ${escapeHtml(log.postMemo || '메모 없음')}</div>
+    `;
+    card.querySelector('[data-del]').addEventListener('click', () => {
+      const nextIds = getLogIds().filter(id => String(id) !== String(log.id));
+      localStorage.setItem('gcl_log_ids', JSON.stringify(nextIds));
+      localStorage.removeItem('gcl_log_' + log.id);
+      localStorage.removeItem('gcl_lphoto_' + log.id);
+      renderAll();
+    });
+    root.appendChild(card);
+  });
+}
+
+function renderCompare() {
+  const root = document.getElementById('compareRoot');
+  const logs = getLogs();
+  if (logs.length < 2) {
+    root.innerHTML = `<div class="card empty-box">미용 기록이 <strong>2건 이상</strong> 쌓이면<br>최근 날과 지난 날의 컨디션 차이를 나란히 비교해 드려요!</div>`;
+    return;
+  }
+  const latest = logs[0];
+  const prev = logs[1];
+  const grid = document.createElement('div');
+  grid.className = 'compare-grid';
+  [
+    { badge: '가장 최근', log: latest },
+    { badge: '바로 이전', log: prev }
+  ].forEach(item => {
+    const l = item.log;
+    const lPhoto = getLogPhoto(l.id);
+    const metaTags = [];
+    if (l.style) metaTags.push(`<span class="tag">✂️ ${escapeHtml(l.style)}</span>`);
+    if (l.weight) metaTags.push(`<span class="tag">⚖️ ${escapeHtml(l.weight)}kg</span>`);
+    const c = document.createElement('div');
+    c.className = 'log-card';
+    c.style.marginBottom = '0';
+    c.innerHTML = `
+      <div class="log-head">
+        <span class="log-date">${fmtKorDate(l.date)}</span>
+        <span class="tag">${item.badge} · ${escapeHtml(l.type)}</span>
+      </div>
+      ${lPhoto ? `<img class="log-photo" src="${lPhoto}" alt="${escapeHtml(l.date)} 미용 후 사진">` : ''}
+      ${metaTags.length ? `<div class="cut-meta">${metaTags.join('')}</div>` : ''}
+      <div class="stage-box"><strong>전</strong><span class="tag ${moodTagClass(l.preMood)}">${escapeHtml(l.preMood)}</span><br>${escapeHtml(l.preMemo || '-')}</div>
+      <div class="stage-box"><strong>당일</strong><span class="tag ${moodTagClass(l.dayMood)}">${escapeHtml(l.dayMood)}</span><br>${escapeHtml(l.dayMemo || '-')}</div>
+      <div class="stage-box"><strong>후</strong><span class="tag ${moodTagClass(l.postMood)}">${escapeHtml(l.postMood)}</span><br>${escapeHtml(l.postMemo || '-')}</div>
+    `;
+    grid.appendChild(c);
+  });
+  root.innerHTML = '';
+  root.appendChild(grid);
+}
+
+function loadProfileForm() {
+  const p = getProfile();
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pBreed').value = p.breed;
+  document.getElementById('pNote').value = p.note;
+  document.getElementById('pSalon').value = p.salon;
+  document.getElementById('pCycle').value = String(p.cycleWeeks);
+  document.getElementById('pAlarmDays').value = String(p.alarmDays);
+  if (!document.getElementById('logSalon').value && p.salon) {
+    document.getElementById('logSalon').value = p.salon;
+  }
+}
+
+function renderAll() {
+  renderHeader();
+  renderHistory();
+  renderCompare();
+  updateAutoHint();
+}
+
+// Tabs
+function activateTab(name) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  sessionStorage.setItem('gcl_tab', name);
+}
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+});
+
+bindSeg('typeRow', v => { selType = v; updateAutoHint(); });
+bindSeg('preMoodRow', v => { selPre = v; });
+bindSeg('dayMoodRow', v => { selDay = v; });
+bindSeg('postMoodRow', v => { selPost = v; });
+document.getElementById('logDate').addEventListener('change', updateAutoHint);
+
+document.getElementById('saveProfileBtn').addEventListener('click', () => {
+  localStorage.setItem('gcl_name', document.getElementById('pName').value.trim());
+  localStorage.setItem('gcl_breed', document.getElementById('pBreed').value.trim());
+  localStorage.setItem('gcl_note', document.getElementById('pNote').value.trim());
+  localStorage.setItem('gcl_salon', document.getElementById('pSalon').value.trim());
+  localStorage.setItem('gcl_cycle', document.getElementById('pCycle').value);
+  localStorage.setItem('gcl_alarm_days', document.getElementById('pAlarmDays').value);
+  if (!document.getElementById('logSalon').value) {
+    document.getElementById('logSalon').value = document.getElementById('pSalon').value.trim();
+  }
+  document.getElementById('profileToast').textContent = '아이 · 미용실 정보가 저장됐어요 ✓';
+  setTimeout(() => { document.getElementById('profileToast').textContent = ''; }, 2200);
+  renderAll();
+});
+
+document.getElementById('pickLogPhotoBtn').addEventListener('click', () => {
+  document.getElementById('logPhotoInput').click();
+});
+document.getElementById('clearLogPhotoBtn').addEventListener('click', () => {
+  pendingLogPhoto = '';
+  document.getElementById('logPhotoPreviewWrap').classList.remove('show');
+  document.getElementById('logPhotoPreviewImg').src = '';
+  document.getElementById('clearLogPhotoBtn').style.display = 'none';
+});
+document.getElementById('logPhotoInput').addEventListener('change', (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 640;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      pendingLogPhoto = canvas.toDataURL('image/jpeg', 0.78);
+      document.getElementById('logPhotoPreviewImg').src = pendingLogPhoto;
+      document.getElementById('logPhotoPreviewWrap').classList.add('show');
+      document.getElementById('clearLogPhotoBtn').style.display = 'inline-flex';
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+  ev.target.value = '';
+});
+
+document.getElementById('saveLogBtn').addEventListener('click', () => {
+  const date = document.getElementById('logDate').value || todayIso();
+  const id = String(Date.now());
+  const entry = {
+    id,
+    date,
+    type: selType,
+    salon: document.getElementById('logSalon').value.trim(),
+    style: document.getElementById('logStyle').value.trim(),
+    weight: document.getElementById('logWeight').value.trim().replace(/kg$/i, ''),
+    preMood: selPre,
+    preMemo: document.getElementById('preMemo').value.trim(),
+    dayMood: selDay,
+    dayMemo: document.getElementById('dayMemo').value.trim(),
+    postMood: selPost,
+    postMemo: document.getElementById('postMemo').value.trim()
+  };
+  const ids = getLogIds();
+  ids.push(id);
+  try {
+    if (pendingLogPhoto) {
+      localStorage.setItem('gcl_lphoto_' + id, pendingLogPhoto);
+    }
+    localStorage.setItem('gcl_log_' + id, JSON.stringify(entry));
+    localStorage.setItem('gcl_log_ids', JSON.stringify(ids));
+  } catch (e) {
+    document.getElementById('saveToast').textContent = '사진 용량이 커서 저장에 실패했어요. 사진 없이 다시 저장해 주세요.';
+    return;
+  }
+
+  document.getElementById('logStyle').value = '';
+  document.getElementById('logWeight').value = '';
+  document.getElementById('preMemo').value = '';
+  document.getElementById('dayMemo').value = '';
+  document.getElementById('postMemo').value = '';
+  pendingLogPhoto = '';
+  document.getElementById('logPhotoPreviewWrap').classList.remove('show');
+  document.getElementById('logPhotoPreviewImg').src = '';
+  document.getElementById('clearLogPhotoBtn').style.display = 'none';
+  document.getElementById('saveToast').textContent = '오늘 기록 저장 완료! 상단에서 다음 미용일을 확인해 보세요 ✓';
+  setTimeout(() => { document.getElementById('saveToast').textContent = ''; }, 2800);
+  renderAll();
+});
+
+function openPhotoPicker() {
+  document.getElementById('petPhotoInput').click();
+}
+document.getElementById('heroAvatarBtn').addEventListener('click', openPhotoPicker);
+document.getElementById('profileAvatarBtn').addEventListener('click', openPhotoPicker);
+document.getElementById('pickPhotoBtn').addEventListener('click', openPhotoPicker);
+document.getElementById('resetPhotoBtn').addEventListener('click', () => {
+  localStorage.removeItem('gcl_photo');
+  renderPhoto();
+  document.getElementById('profileToast').textContent = '기본 그림으로 돌아갔어요 ✓';
+  setTimeout(() => { document.getElementById('profileToast').textContent = ''; }, 2200);
+});
+document.getElementById('petPhotoInput').addEventListener('change', (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 240;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      try {
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        localStorage.setItem('gcl_photo', dataUrl);
+        renderPhoto();
+        document.getElementById('profileToast').textContent = '우리 아이 사진이 저장됐어요 ✓';
+        setTimeout(() => { document.getElementById('profileToast').textContent = ''; }, 2200);
+      } catch (e) {
+        document.getElementById('profileToast').textContent = '사진 용량이 커서 저장에 실패했어요. 다른 사진으로 시도해 주세요.';
+      }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+  ev.target.value = '';
+});
+
+// Init
+document.getElementById('logDate').value = todayIso();
+loadProfileForm();
+renderAll();
+const lastTab = sessionStorage.getItem('gcl_tab');
+if (lastTab && document.getElementById('tab-' + lastTab)) activateTab(lastTab);
+</script>
+
+<script>
+// ── Standalone web tip (in-app browsers / first visit only, dismiss persisted) ──
+(function () {
+  var TIP_KEY = 'gcl_webtip_dismissed';
+  var tip = document.getElementById('webTip');
+  var closeBtn = document.getElementById('webTipClose');
+  if (!tip) return;
+  var ua = navigator.userAgent || '';
+  var inApp = /Instagram|KAKAOTALK|NAVER|FBAN|FBAV/i.test(ua);
+  var dismissed = false;
+  try { dismissed = localStorage.getItem(TIP_KEY) === '1'; } catch (e) {}
+  if (dismissed) return;
+  // 인앱 브라우저에서는 저장소가 사파리·크롬과 분리돼 있어 첫 방문처럼 보여요.
+  if (inApp) tip.setAttribute('data-inapp', 'true');
+  tip.hidden = false;
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      tip.hidden = true;
+      try { localStorage.setItem(TIP_KEY, '1'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

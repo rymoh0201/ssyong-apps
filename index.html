@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쑝이네 보호자 기록장 · 무료 웹</title>
+<meta name="description" content="우리 아이 미용일지 · 미용 트레이닝 일지. 회원가입 없이 바로 쓰는 쑝이네 보호자 기록장.">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1614" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쑝이네 보호자 기록장">
+<meta property="og:title" content="쑝이네 보호자 기록장 · 무료 웹">
+<meta property="og:description" content="우리 아이 미용일지 · 미용 트레이닝 일지 — 회원가입 없이 바로 쓰는 보호자 기록장.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'16'%20fill%3D'%23FBF7F0'/%3E%3Cg%20fill%3D'%23B86B4B'%3E%3Cellipse%20cx%3D'32'%20cy%3D'42'%20rx%3D'13'%20ry%3D'11'/%3E%3Cellipse%20cx%3D'15'%20cy%3D'30'%20rx%3D'5.5'%20ry%3D'7'%20transform%3D'rotate%28-20%2015%2030%29'/%3E%3Cellipse%20cx%3D'25'%20cy%3D'19'%20rx%3D'5.5'%20ry%3D'7.5'%20transform%3D'rotate%28-8%2025%2019%29'/%3E%3Cellipse%20cx%3D'39'%20cy%3D'19'%20rx%3D'5.5'%20ry%3D'7.5'%20transform%3D'rotate%288%2039%2019%29'/%3E%3Cellipse%20cx%3D'49'%20cy%3D'30'%20rx%3D'5.5'%20ry%3D'7'%20transform%3D'rotate%2820%2049%2030%29'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root {
+  --bg: #FBF7F0;
+  --surface: #FFFFFF;
+  --ink: #2C241F;
+  --ink-2: #68584E;
+  --ink-3: #928075;
+  --line: #E6DDD0;
+  --accent: #B86B4B;
+  --accent-soft: #F7E8E1;
+  --sage: #4B725B;
+  --sage-soft: #E5F0E9;
+  --shadow: 0 2px 10px rgba(44, 36, 31, 0.06);
+  --shadow-card: 0 4px 18px rgba(44, 36, 31, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1A1614;
+    --surface: #25201D;
+    --ink: #F4EDE4;
+    --ink-2: #C7B9AE;
+    --ink-3: #9C8E83;
+    --line: #3C342E;
+    --accent: #E29B7B;
+    --accent-soft: #3A2922;
+    --sage: #8CC2A0;
+    --sage-soft: #213127;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.34);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(184, 107, 75, 0.12), transparent 42%),
+    radial-gradient(circle at 96% 12%, rgba(75, 114, 91, 0.11), transparent 40%);
+  background-repeat: no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image:
+      radial-gradient(circle at 8% 0%, rgba(226, 155, 123, 0.10), transparent 42%),
+      radial-gradient(circle at 96% 12%, rgba(140, 194, 160, 0.09), transparent 40%);
+  }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 22px 18px calc(30px + env(safe-area-inset-bottom));
+}
+
+/* ── Tip banner (in-app browsers / first visit) ── */
+.web-tip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 7px 8px 7px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.web-tip[hidden] { display: none; }
+.web-tip[data-inapp="true"] { border-color: var(--accent); }
+.web-tip-text { flex: 1 1 auto; min-width: 0; }
+.web-tip-text[aria-hidden] { flex: 0 0 auto; }
+.web-tip-close {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ── Header ── */
+.top { margin-bottom: 20px; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+.brand-paw { font-size: 15px; line-height: 1; }
+
+.brand-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.brand-free { color: var(--accent); }
+
+h1.headline {
+  margin: 16px 0 0;
+  font-family: Jua, sans-serif;
+  font-weight: 400;
+  font-size: 31px;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.lead {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+/* ── App cards ── */
+.apps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-card {
+  --tint: #B86B4B;
+  --tint-soft: #F7E8E1;
+  --tint-ink: #8B4A2D;
+  --tint-btn: #B86B4B;
+  --tint-btn-ink: #FFFFFF;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 6px 14px;
+  align-items: start;
+  padding: 18px 16px 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.12s ease;
+}
+
+.app-card:active { transform: scale(0.99); }
+
+.app-card.care {
+  --tint: #B86B4B;
+  --tint-soft: #F7E8E1;
+  --tint-ink: #8B4A2D;
+  --tint-btn: #B86B4B;
+  --tint-btn-ink: #FFFFFF;
+}
+
+.app-card.train {
+  --tint: #4B725B;
+  --tint-soft: #E5F0E9;
+  --tint-ink: #355C47;
+  --tint-btn: #4B725B;
+  --tint-btn-ink: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-card.care {
+    --tint: #E29B7B;
+    --tint-soft: #3A2922;
+    --tint-ink: #F0BFA6;
+    --tint-btn: #E29B7B;
+    --tint-btn-ink: #22160F;
+  }
+  .app-card.train {
+    --tint: #8CC2A0;
+    --tint-soft: #213127;
+    --tint-ink: #B7DCC4;
+    --tint-btn: #8CC2A0;
+    --tint-btn-ink: #10201A;
+  }
+}
+
+.app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--tint-soft);
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.app-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.app-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--tint-ink);
+}
+
+.app-name {
+  font-family: Jua, sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.app-desc {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+
+.app-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.app-chips span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--tint-soft);
+  color: var(--tint-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.app-go {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin-top: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--tint-btn);
+  color: var(--tint-btn-ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ── Tip line & footer ── */
+.tip-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+
+.tip-line .icon { flex: 0 0 auto; line-height: 1.4; }
+
+.foot {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.foot p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+
+.foot .credit { margin-top: 6px; font-weight: 700; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="web-tip" id="webTip" role="note" hidden>
+    <span class="web-tip-text" aria-hidden="true">💡</span>
+    <span class="web-tip-text">기록이 날아가지 않게 우측 메뉴 → '다른 브라우저로 열기'(사파리/크롬) 추천!</span>
+    <button type="button" class="web-tip-close" id="webTipClose" aria-label="안내 닫기">✕</button>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-paw" aria-hidden="true">🐾</span>
+      <span>쑝이네 보호자 기록장</span>
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-free">무료 웹</span>
+    </div>
+    <h1 class="headline">오늘 우리 아이,<br>어땠는지 남겨 주세요</h1>
+    <p class="lead">미용실 다녀온 날, 집에서 미용 연습한 날.<br>보호자님이 직접 쓰는 두 가지 기록장이에요.</p>
+  </header>
+
+  <nav class="apps" aria-label="기록장 목록">
+    <a class="app-card care" href="./care-log/">
+      <span class="app-icon" aria-hidden="true">🐶</span>
+      <span class="app-body">
+        <span class="app-kicker">미용 기록</span>
+        <span class="app-name">우리 아이 미용일지</span>
+        <span class="app-desc">미용 전·당일·귀가 후 컨디션을 남기면 다음 미용 주기와 캘린더 알람 날짜를 자동으로 계산해 줘요.</span>
+        <span class="app-chips">
+          <span>다음 미용일 자동 계산</span>
+          <span>컨디션 비교</span>
+          <span>캘린더 알람</span>
+        </span>
+      </span>
+      <span class="app-go">우리 아이 미용일지 열기 →</span>
+    </a>
+
+    <a class="app-card train" href="./training-log/">
+      <span class="app-icon" aria-hidden="true">✂️</span>
+      <span class="app-body">
+        <span class="app-kicker">홈 트레이닝</span>
+        <span class="app-name">미용 트레이닝 일지</span>
+        <span class="app-desc">집에서 하는 미용 연습을 작은 셰이핑 단계로 나눠 기록하고, FAS 0~5 스트레스표로 아이 상태를 살펴봐요.</span>
+        <span class="app-chips">
+          <span>셰이핑 계획</span>
+          <span>FAS 스트레스표</span>
+          <span>2~3분 타이머</span>
+        </span>
+      </span>
+      <span class="app-go">미용 트레이닝 일지 열기 →</span>
+    </a>
+  </nav>
+
+  <p class="tip-line">
+    <span class="icon" aria-hidden="true">📱</span>
+    <span>사파리·크롬으로 열어 '홈 화면에 추가'하시면 앱처럼 쓰고 기록이 안전하게 저장돼요.</span>
+  </p>
+
+  <footer class="foot">
+    <p>기록은 보호자님 휴대폰 브라우저에만 저장되고, 서버로 보내지 않아요.</p>
+    <p class="credit">기획: 오혜림 (쑝이네미용실)</p>
+  </footer>
+</main>
+
+<script>
+// ── Standalone web tip (in-app browsers / first visit only, dismiss persisted) ──
+(function () {
+  var TIP_KEY = 'ssyong_hub_webtip_dismissed';
+  var tip = document.getElementById('webTip');
+  var closeBtn = document.getElementById('webTipClose');
+  if (!tip) return;
+  var ua = navigator.userAgent || '';
+  var inApp = /Instagram|KAKAOTALK|NAVER|FBAN|FBAV/i.test(ua);
+  var dismissed = false;
+  try { dismissed = localStorage.getItem(TIP_KEY) === '1'; } catch (e) {}
+  if (dismissed) return;
+  if (inApp) tip.setAttribute('data-inapp', 'true');
+  tip.hidden = false;
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      tip.hidden = true;
+      try { localStorage.setItem(TIP_KEY, '1'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
